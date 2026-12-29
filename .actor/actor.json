@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "rag-docs-to-markdown-chunker",
+  "title": "RAG-Ready Docs to Markdown Chunker",
+  "description": "Fast, pure-HTTP documentation and webpage crawler that strips navbars/scripts/footers, converts HTML to clean Markdown, and outputs overlapping, token-estimated chunks ready for RAG, vector databases, LLMs, and AI agents.",
+  "version": "1.0",
+  "meta": { "templateId": "python-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "dockerfile": "../Dockerfile",
+  "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"]
+}

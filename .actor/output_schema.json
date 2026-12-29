@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "RAG Docs to Markdown Chunks",
+  "description": "Token-estimated Markdown chunks ready for vector DBs and AI pipelines.",
+  "properties": {
+    "chunks": {
+      "type": "string",
+      "title": "RAG Markdown Chunks",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

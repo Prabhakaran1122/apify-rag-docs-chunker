@@ -1,0 +1,45 @@
+{
+  "title": "RAG-Ready Docs to Markdown Chunker Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "List of documentation or web page URLs to crawl and chunk.",
+      "default": ["https://docs.python.org/3/tutorial/introduction.html"],
+      "editor": "stringList"
+    },
+    "maxPages": {
+      "title": "Max Pages to Crawl",
+      "type": "integer",
+      "description": "Maximum number of pages to fetch across the crawl.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "sameDomainOnly": {
+      "title": "Same Domain Only",
+      "type": "boolean",
+      "description": "Only follow internal links matching the starting domain(s).",
+      "default": true
+    },
+    "chunkSizeChars": {
+      "title": "Chunk Size (Characters)",
+      "type": "integer",
+      "description": "Target maximum characters per Markdown chunk (~4 chars per token).",
+      "default": 1800,
+      "minimum": 300,
+      "maximum": 12000
+    },
+    "chunkOverlapChars": {
+      "title": "Chunk Overlap (Characters)",
+      "type": "integer",
+      "description": "Overlap between consecutive chunks to preserve context for embeddings.",
+      "default": 200,
+      "minimum": 0,
+      "maximum": 2000
+    }
+  },
+  "required": ["startUrls"]
+}

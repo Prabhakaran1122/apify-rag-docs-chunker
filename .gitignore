@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+local_test_output.json
+storage/
+.env

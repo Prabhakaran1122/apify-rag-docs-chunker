@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "sourceUrl": { "type": "string", "title": "Source URL" },
+      "title": { "type": "string", "title": "Page Title" },
+      "chunkIndex": { "type": "integer", "title": "Chunk Index" },
+      "totalChunks": { "type": "integer", "title": "Total Chunks" },
+      "estTokens": { "type": "integer", "title": "Estimated Tokens" },
+      "wordCount": { "type": "integer", "title": "Word Count" },
+      "headings": { "type": "array", "title": "Headings", "items": { "type": "string" } },
+      "markdown": { "type": "string", "title": "Clean Markdown Chunk" },
+      "collectedAt": { "type": "string", "title": "Collected At (UTC)" }
+    },
+    "required": ["sourceUrl", "chunkIndex", "totalChunks", "estTokens", "markdown"]
+  },
+  "views": {
+    "overview": {
+      "title": "RAG Chunks Overview",
+      "description": "Clean Markdown chunks ready for vector databases and LLMs.",
+      "transformation": {
+        "fields": ["title", "chunkIndex", "totalChunks", "estTokens", "wordCount", "sourceUrl", "markdown"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Page Title", "format": "text" },
+          "chunkIndex": { "label": "Chunk #", "format": "number" },
+          "totalChunks": { "label": "Of", "format": "number" },
+          "estTokens": { "label": "Est Tokens", "format": "number" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "sourceUrl": { "label": "Source URL", "format": "link" },
+          "markdown": { "label": "Markdown", "format": "text" }
+        }
+      }
+    }
+  }
+}
